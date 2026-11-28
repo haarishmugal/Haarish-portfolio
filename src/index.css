@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --color-void: #04050b;
+  --color-cosmos: #090e24;
+  --color-ink: #eef1fa;
+  --color-mute: #9ba3bc;
+  --color-blue: #7c9bff;
+  --color-violet: #8b5cf6;
+  --color-cyan: #9ad7e4;
+}
+
+html[data-theme='light'] {
+  --color-void: #f4f6fb;
+  --color-cosmos: #e8edf7;
+  --color-ink: #172238;
+  --color-mute: #526078;
+  --color-blue: #365cc1;
+  --color-violet: #7045b5;
+  --color-cyan: #16778a;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: #04050b;
+    color: #eef1fa;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(ellipse 85% 60% at 78% 18%, rgba(45, 36, 120, 0.24), transparent 62%),
+      radial-gradient(ellipse 70% 55% at 15% 88%, rgba(16, 34, 88, 0.26), transparent 60%),
+      #04050b;
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  #root {
+    min-height: 100%;
+  }
+
+  ::selection {
+    background: rgba(124, 155, 255, 0.28);
+    color: #f8faff;
+  }
+
+  :focus-visible {
+    outline: 1px solid #9ab4ff;
+    outline-offset: 3px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+html[data-theme='light'] body {
+  color: var(--color-ink);
+  background:
+    radial-gradient(ellipse 85% 60% at 78% 18%, rgba(92, 115, 190, 0.12), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 15% 88%, rgba(80, 139, 156, 0.10), transparent 60%),
+    #f4f6fb;
+}
+
+html[data-theme='light'] [class*='text-white'] {
+  color: #26344d !important;
+}
+
+html[data-theme='light'] [class*='border-white'] {
+  border-color: rgba(31, 48, 78, 0.15) !important;
+}
+
+html[data-theme='light'] [class*='bg-white/'] {
+  background-color: rgba(35, 54, 88, 0.045) !important;
+}
+
+html[data-theme='light'] [class*='bg-[#070a18]'],
+html[data-theme='light'] [class*='bg-[#070917]'] {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+html[data-theme='light'] .atmosphere,
+html[data-theme='light'] .cosmic-grid {
+  opacity: 0.08;
+}
+
+html[data-theme='light'] ::selection {
+  background: rgba(54, 92, 193, 0.2);
+  color: #172238;
+}
+
+/* Interactive cursor-reactive cosmic nebula */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      620px circle at var(--mx, 72%) var(--my, 30%),
+      rgba(124, 155, 255, 0.11),
+      transparent 60%
+    ),
+    radial-gradient(
+      460px circle at calc(var(--mx, 72%) - 9vw) calc(var(--my, 30%) + 9vh),
+      rgba(139, 92, 246, 0.085),
+      transparent 58%
+    );
+}
+
+/* Subtle architectural space grid */
+.cosmic-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(to right, rgba(124, 155, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 155, 255, 0.05) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 10%, transparent 80%);
+}
+
+.orbit-dash {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 26s linear infinite;
+}
+
+.orbit-dash-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 38s linear infinite reverse;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #04050b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232a46;
+  border-radius: 999px;
+}
+
+html {
+  scrollbar-color: #232a46 #04050b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orbit-dash,
+  .orbit-dash-reverse {
+    animation: none;
+  }
+}
