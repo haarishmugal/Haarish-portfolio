@@ -6,7 +6,7 @@ export const profile = {
   intro:
     'Aspiring MERN Stack Developer with hands-on experience building web applications using MongoDB, Express.js, React.js, and Node.js.',
   github: 'https://github.com/haarishmugal',
-  linkedin: 'https://linkedin.com/in/haarish',
+  linkedin: 'https://in.linkedin.com/in/haarish-mugal-375250283',
   email: 'haarishmugal5@gmail.com',
   resume: '/resume.pdf',
 }
