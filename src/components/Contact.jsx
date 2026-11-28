@@ -84,7 +84,6 @@ export default function Contact() {
             </div>
           </div>
           <p className="sr-only" aria-live="polite">{copyStatus}</p>
-          <p className="border-b border-white/10 pb-4 text-xs text-mute">Sample address: replace this email in <code className="text-ink/80">src/data/profile.js</code> before publishing.</p>
           <Channel label="GitHub" value={github ? displayHandle(github) : ''} href={github} external />
           <Channel
             label="LinkedIn"

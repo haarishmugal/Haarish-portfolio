@@ -34,7 +34,7 @@ export default function Projects() {
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-mute md:text-right sm:text-[15px]">
-              Full-stack builds spanning commerce experiences and civic coordination. Open any project for its case study.
+              A MERN application for waste reporting and collection workflows, designed around Citizen, Collector, and Admin roles.
             </p>
           </div>
         </Reveal>

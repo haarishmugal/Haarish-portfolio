@@ -89,7 +89,7 @@ export default function Hero() {
                     delay: reduce ? 0 : 0.12 + index * 0.045,
                   }}
                 >
-                  {letter}
+                  {letter === ' ' ? '\u00a0' : letter}
                 </motion.span>
               </span>
             ))}

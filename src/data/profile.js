@@ -1,36 +1,36 @@
 // Personal profile & links for the Digital Universe hero foundation.
 export const profile = {
-  name: 'HAARISH',
-  role: 'Full Stack Software Developer',
-  tagline: 'Engineering products across the Digital Universe.',
+  name: 'HAARISH MUGAL',
+  role: 'Aspiring MERN Stack Developer',
+  tagline: 'Building responsive web applications with the MERN stack.',
   intro:
-    'I design and build full-stack web applications from resilient backend APIs and databases to fluid, interactive user interfaces.',
-  github: 'https://github.com/haarish',
+    'Aspiring MERN Stack Developer with hands-on experience building web applications using MongoDB, Express.js, React.js, and Node.js.',
+  github: 'https://github.com/haarishmugal',
   linkedin: 'https://linkedin.com/in/haarish',
-  email: 'haarish@example.com',
+  email: 'haarishmugal5@gmail.com',
   resume: '/resume.pdf',
 }
 
 export const about = {
   headlineLines: [
-    { text: 'Software developer', accent: false },
-    { text: 'shaping', em: 'weightless', tail: 'interfaces' },
-    { text: 'and', em: 'resilient', tail: 'systems.' },
+    { text: 'MERN Stack developer', accent: false },
+    { text: 'building', em: 'responsive', tail: 'interfaces' },
+    { text: 'and', em: 'full-stack', tail: 'applications.' },
   ],
   disciplines: [
-    'Frontend Craft',
-    'API Architecture',
-    'Database Modeling',
-    'Production Systems',
+    'MERN Stack Development',
+    'Responsive React Interfaces',
+    'REST API Integration',
+    'MongoDB CRUD Operations',
   ],
   lead:
-    "I'm Haarish — a full-stack software developer drawn to the intersection where clear systems engineering meets tactile visual craft.",
+    "I'm Haarish Mugal, an aspiring MERN Stack Developer with Integrated MCA studies and a focus on building practical web applications.",
   body:
-    'From relational schemas and expressive APIs to fluid, motion-guided React and Next.js interfaces, I build web software designed to feel effortless on the surface and dependable underneath.',
+    'My experience includes responsive React interfaces, reusable components, REST API integration, Node.js and Express backend features, and MongoDB CRUD operations. I also work with Tailwind CSS, Bootstrap, Git, Postman, JSON, JWT authentication, React Router, and Agile practices, with knowledge of OOP, basic data structures and algorithms, debugging, and team collaboration.',
   telemetry: [
-    { label: 'Role', value: 'Full Stack Developer' },
-    { label: 'Focus', value: 'Web Systems & UI' },
-    { label: 'Orbit', value: 'End-to-End Delivery' },
+    { label: 'Role', value: 'Aspiring MERN Stack Developer' },
+    { label: 'Education', value: 'Integrated MCA · 2021–2026' },
+    { label: 'Based in', value: 'Ahmedabad, India' },
   ],
 }
 
@@ -38,29 +38,29 @@ export const signals = [
   {
     k: '01',
     short: 'SURFACE',
-    title: 'Interface Physics',
-    spec: 'CLIENT // MOTION · ACCESSIBILITY · CRAFT',
-    text: 'Every interaction should carry quiet intent — responsive typography, restrained motion, and layouts that adapt smoothly across every viewport.',
+    title: 'Responsive Frontend',
+    spec: 'CLIENT // REACT · JAVASCRIPT · TAILWIND CSS',
+    text: 'Build responsive interfaces with React, JavaScript, HTML, CSS, Tailwind CSS, and reusable UI components.',
   },
   {
     k: '02',
     short: 'SPINE',
-    title: 'End-to-End Ownership',
-    spec: 'SERVER // NODE.JS · EXPRESS · CONTRACTS',
-    text: 'I think across the entire request lifecycle, shaping clean API boundaries, predictable validation, and server logic that holds up under real traffic.',
+    title: 'Backend Development',
+    spec: 'SERVER // NODE.JS · EXPRESS · REST APIS',
+    text: 'Develop backend features with Node.js and Express, connect REST APIs, and implement CRUD workflows for web applications.',
   },
   {
     k: '03',
     short: 'CORE',
-    title: 'Intentional Data',
-    spec: 'STORAGE // POSTGRESQL · MONGODB · SCHEMA',
-    text: 'Whether modeling strict relational constraints or flexible document structures, data flows are built for clarity, speed, and longevity.',
+    title: 'MongoDB Data Workflows',
+    spec: 'DATA // MONGODB · CRUD · DATABASE MANAGEMENT',
+    text: 'Use MongoDB for application data storage and management, including the CRUD operations used across project features.',
   },
   {
     k: '04',
     short: 'CRAFT',
-    title: 'Versioned Discipline',
-    spec: 'WORKFLOW // GIT · GITHUB · ITERATION',
-    text: 'Clean commit histories, modular components, and thoughtful code reviews keep products easy to evolve long after the first launch.',
+    title: 'Collaborative Delivery',
+    spec: 'WORKFLOW // GIT · POSTMAN · AGILE',
+    text: 'Work with Git and GitHub, test API workflows with Postman, debug issues, and collaborate through code reviews and Agile practices.',
   },
 ]

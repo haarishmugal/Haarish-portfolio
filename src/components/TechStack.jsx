@@ -47,6 +47,20 @@ function SkillGlyph({ id, className = 'h-4 w-4' }) {
           <path d="M16.5 10.5c-.4-.4-1-.6-1.6-.5-.8.1-1.3.7-1.2 1.4.2 1.2 2.9.9 2.9 2.5 0 1-.8 1.6-1.9 1.6-.8 0-1.4-.3-1.8-.8" strokeLinecap="round" />
         </svg>
       )
+    case 'html5':
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <path d="m5 3 1.5 17L12 22l5.5-2L19 3H5Z" strokeLinejoin="round" />
+          <path d="M8 7h8l-.5 4H9m.3 3H16l-.4 4-3.6 1-3.6-1-.2-2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    case 'css3':
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <path d="m5 3 1.5 17L12 22l5.5-2L19 3H5Z" strokeLinejoin="round" />
+          <path d="M8 7h8l-.5 4H10m-.2 3h5.9l-.5 4-3.2 1-3.1-1" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
     case 'nodejs':
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -90,6 +104,15 @@ function SkillGlyph({ id, className = 'h-4 w-4' }) {
           <circle cx="7" cy="17.5" r="2" />
           <circle cx="17" cy="10.5" r="2" />
           <path d="M7 8.5v7M7 8.5c0 2.5 2.5 2 8 2" strokeLinecap="round" />
+        </svg>
+      )
+    case 'restapi':
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <circle cx="6" cy="6" r="2.5" />
+          <circle cx="18" cy="6" r="2.5" />
+          <circle cx="12" cy="18" r="2.5" />
+          <path d="M8.5 6h7M7.3 8l3.4 7.7m5.9-7.7L13.2 16" strokeLinecap="round" />
         </svg>
       )
     case 'github':
