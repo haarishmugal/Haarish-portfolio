@@ -28,19 +28,17 @@ const ACCENTS = {
   },
 }
 
-function ActionButton({ href, label, icon: Icon, primary = false, accentStyles }) {
+function ActionButton({ href, label, icon: Icon, primary = false, accentStyles, unavailableNote }) {
   if (!href) {
     return (
       <span
-        role="button"
-        aria-disabled="true"
-        title={`Add ${label} URL in src/data/projects.js`}
+        title={unavailableNote || `${label} link is not publicly available`}
         className="inline-flex cursor-not-allowed items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.025] px-4 py-2.5 text-xs font-medium tracking-wide text-mute/75"
       >
         <Icon size={15} className="text-mute/65" />
         <span>{label}</span>
         <span className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-white/40 uppercase">
-          Add URL
+          Unavailable
         </span>
       </span>
     )
@@ -90,18 +88,11 @@ export default function ProjectCard({ project, index, onOpen }) {
   return (
     <Reveal delay={index * 0.06}>
       <article
-        tabIndex={0}
         onPointerMove={handlePointerMove}
         onClick={(event) => {
           if (event.target.closest('a, button, [role="button"]')) return
           onOpen(project)
         }}
-        onKeyDown={(event) => {
-          if (event.target !== event.currentTarget || !['Enter', ' '].includes(event.key)) return
-          event.preventDefault()
-          onOpen(project)
-        }}
-        aria-label={`${project.title} project card. Press Enter to read the case study.`}
         className={`group relative overflow-hidden rounded-3xl border ${
           project.isPlaceholder ? 'border-dashed border-violet/30 bg-[#070917]/70' : 'border-white/10 bg-[#070a18]/80'
         } cursor-pointer p-5 backdrop-blur-md transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue sm:p-7 lg:p-10 ${theme.borderHover}`}
@@ -126,12 +117,12 @@ export default function ProjectCard({ project, index, onOpen }) {
                   <span className="h-2.5 w-2.5 rounded-full bg-white/15 transition-colors group-hover:bg-violet/70" />
                   <span className="h-2.5 w-2.5 rounded-full bg-white/15 transition-colors group-hover:bg-cyan/70" />
                   <span className="ml-2 font-mono text-[10px] tracking-[0.16em] text-mute/70">
-                    {project.isPlaceholder ? 'slot://customizable' : `sector://${project.id}`}
+                    {project.id === 'mobilex' ? 'mobilex storefront' : project.id === 'garbage-collection' ? 'resume project overview' : `project://${project.id}`}
                   </span>
                 </div>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-mute uppercase">
                   <Layers size={11} className="text-blue" />
-                  {showScreenshot ? 'Screenshot' : 'Interactive Preview'}
+                  {showScreenshot ? 'Project screenshot' : 'Illustrative preview'}
                 </span>
               </div>
 
@@ -184,6 +175,11 @@ export default function ProjectCard({ project, index, onOpen }) {
             <p className="mt-4 text-sm leading-relaxed text-mute sm:text-[15px]">
               {project.description}
             </p>
+            {!showScreenshot && (
+              <p className="mt-2 text-xs leading-relaxed text-mute/80">
+                Illustration only; a real project screenshot is not available in the linked repository.
+              </p>
+            )}
 
             <button type="button" onClick={() => onOpen(project)} aria-haspopup="dialog" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-blue/35 bg-blue/10 px-4 py-2 text-xs font-semibold tracking-wide text-blue transition-colors hover:border-blue hover:bg-blue/15">
               Read case study <ExternalLink size={13} />
@@ -222,6 +218,7 @@ export default function ProjectCard({ project, index, onOpen }) {
                 label="GitHub"
                 icon={GitHubIcon}
                 accentStyles={theme}
+                unavailableNote={project.linksNote}
               />
               <ActionButton
                 href={project.live}

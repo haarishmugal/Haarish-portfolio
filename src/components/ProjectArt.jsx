@@ -190,13 +190,14 @@ function GarbageCollectionPreview({ title }) {
       {/* Right queue & status panels */}
       <rect x="518" y="88" width="248" height="114" rx="16" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.09)" />
       <text x="538" y="116" fill="#9ba3bc" fontSize="10" letterSpacing="1.8" fontFamily="JetBrains Mono, monospace">
-        COLLECTION COMPLETION
+        TASK STATUS OVERVIEW
       </text>
-      <text x="538" y="156" fill="#eef1fa" fontSize="34" fontWeight="700" fontFamily="Syne, sans-serif">
-        94.2%
+      <text x="538" y="156" fill="#eef1fa" fontSize="27" fontWeight="700" fontFamily="Syne, sans-serif">
+        Admin Dashboard
       </text>
-      <rect x="538" y="174" width="208" height="7" rx="3.5" fill="rgba(255,255,255,0.08)" />
-      <rect x="538" y="174" width="186" height="7" rx="3.5" fill="#9ad7e4" />
+      <text x="538" y="181" fill="#9ba3bc" fontSize="10" fontFamily="JetBrains Mono, monospace">
+        USERS / COLLECTION REQUESTS / REPORTS
+      </text>
 
       {/* Active requests feed */}
       {[

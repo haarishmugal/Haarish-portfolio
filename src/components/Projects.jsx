@@ -34,7 +34,7 @@ export default function Projects() {
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-mute md:text-right sm:text-[15px]">
-              A MERN application for waste reporting and collection workflows, designed around Citizen, Collector, and Admin roles.
+              A live React storefront and a resume-listed MERN civic workflow project, with public code and demo availability shown clearly for each.
             </p>
           </div>
         </Reveal>
