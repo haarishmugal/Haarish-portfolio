@@ -98,8 +98,17 @@ html[data-theme='light'] [class*='bg-white/'] {
 }
 
 html[data-theme='light'] [class*='bg-[#070a18]'],
-html[data-theme='light'] [class*='bg-[#070917]'] {
-  background-color: rgba(255, 255, 255, 0.88) !important;
+html[data-theme='light'] [class*='bg-[#070917]'],
+html[data-theme='light'] [class*='bg-[#070912]'] {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-theme='light'] [class*='bg-[#040610]'] {
+  background-color: #e9eef8 !important;
+}
+
+html[data-theme='light'] [class*='bg-cosmos'] {
+  background-color: rgba(232, 237, 247, 0.96) !important;
 }
 
 html[data-theme='light'] .atmosphere,

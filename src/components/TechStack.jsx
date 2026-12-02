@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Pause, Play } from 'lucide-react'
-import { stack, stackLayers } from '../data/stack'
+import { stack, stackLayers, supportingPractices } from '../data/stack'
 import Reveal from './Reveal'
 import SectionMark from './SectionMark'
 
@@ -47,18 +47,35 @@ function SkillGlyph({ id, className = 'h-4 w-4' }) {
           <path d="M16.5 10.5c-.4-.4-1-.6-1.6-.5-.8.1-1.3.7-1.2 1.4.2 1.2 2.9.9 2.9 2.5 0 1-.8 1.6-1.9 1.6-.8 0-1.4-.3-1.8-.8" strokeLinecap="round" />
         </svg>
       )
-    case 'html5':
+    case 'htmlcss':
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
           <path d="m5 3 1.5 17L12 22l5.5-2L19 3H5Z" strokeLinejoin="round" />
           <path d="M8 7h8l-.5 4H9m.3 3H16l-.4 4-3.6 1-3.6-1-.2-2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )
-    case 'css3':
+    case 'router':
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <path d="m5 3 1.5 17L12 22l5.5-2L19 3H5Z" strokeLinejoin="round" />
-          <path d="M8 7h8l-.5 4H10m-.2 3h5.9l-.5 4-3.2 1-3.1-1" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="5.5" cy="12" r="2.2" />
+          <circle cx="18.5" cy="6.5" r="2.2" />
+          <circle cx="18.5" cy="17.5" r="2.2" />
+          <path d="M7.7 11.2 16.3 7.3M7.7 12.8l8.6 3.9" strokeLinecap="round" />
+        </svg>
+      )
+    case 'jwt':
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="10" rx="2.5" />
+          <path d="M8 10V7.5a4 4 0 0 1 8 0V10" strokeLinecap="round" />
+          <circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none" />
+        </svg>
+      )
+    case 'postman':
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="m9 15 6-6m-4.5 0H15v4.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )
     case 'nodejs':
@@ -82,14 +99,6 @@ function SkillGlyph({ id, className = 'h-4 w-4' }) {
           <path d="M12 7v14" strokeLinecap="round" />
         </svg>
       )
-    case 'nextjs':
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <circle cx="12" cy="12" r="8.5" />
-          <path d="M9 15.5v-7l7.5 9" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M15 8.5v3.5" strokeLinecap="round" />
-        </svg>
-      )
     case 'tailwind':
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -107,31 +116,13 @@ function SkillGlyph({ id, className = 'h-4 w-4' }) {
         </svg>
       )
     case 'restapi':
+    default:
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
           <circle cx="6" cy="6" r="2.5" />
           <circle cx="18" cy="6" r="2.5" />
           <circle cx="12" cy="18" r="2.5" />
           <path d="M8.5 6h7M7.3 8l3.4 7.7m5.9-7.7L13.2 16" strokeLinecap="round" />
-        </svg>
-      )
-    case 'github':
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <path
-            d="M9 19c-4 1.2-4-2-5.5-2.5m11 4.5v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-5.9a4.6 4.6 0 0 0-1.2-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.3 1.2a11.4 11.4 0 0 0-6 0C6.3 3 5.3 3.3 5.3 3.3a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.7c0 4.6 2.8 5.6 5.5 5.9a2.8 2.8 0 0 0-.8 2.2V21"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      )
-    case 'postgresql':
-    default:
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <ellipse cx="12" cy="6.5" rx="6.5" ry="2.6" />
-          <path d="M5.5 6.5v5.5c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6V6.5" />
-          <path d="M5.5 12v5.5c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6V12" />
         </svg>
       )
   }
@@ -309,9 +300,11 @@ function OrbitConstellation({ items, active, filter, onSelect, onSelectByName })
         innerDashRef.current.setAttribute('ry', String((innerRy + outerRy) * 0.5))
       }
 
+      const innerCount = Math.min(5, Math.max(3, Math.floor(items.length * 0.42)))
+      const outerCount = Math.max(0, items.length - innerCount)
       const rings = [
-        { rx: innerRx, ry: innerRy, duration: 38000, count: 4, start: 0, dir: 1 },
-        { rx: outerRx, ry: outerRy, duration: 54000, count: 6, start: 4, dir: -1 },
+        { rx: innerRx, ry: innerRy, duration: 38000, count: innerCount, start: 0, dir: 1 },
+        { rx: outerRx, ry: outerRy, duration: 54000, count: outerCount, start: innerCount, dir: -1 },
       ]
 
       rings.forEach((ring) => {
@@ -636,6 +629,23 @@ export default function TechStack() {
             })}
           </div>
         </div>
+
+        {/* Supporting Practices & Foundations */}
+        <Reveal delay={0.14}>
+          <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-white/10 pt-7">
+            <span className="mr-2 font-mono text-[10px] tracking-[0.24em] text-mute uppercase">
+              Supporting Practices
+            </span>
+            {supportingPractices.map((practice) => (
+              <span
+                key={practice}
+                className="rounded-full border border-white/10 bg-white/[0.025] px-3 py-1 font-mono text-[11px] text-ink/80"
+              >
+                {practice}
+              </span>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   )

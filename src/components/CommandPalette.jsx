@@ -12,8 +12,14 @@ function LinkedinIcon() {
 }
 
 const sectionActions = [
-  ['#top', 'Home'], ['#about', 'About'], ['#skills', 'Skills'],
-  ['#projects', 'Projects'], ['#github-activity', 'GitHub Activity'], ['#journey', 'Journey'], ['#contact', 'Contact'],
+  ['#top', 'Home'],
+  ['#about', 'About'],
+  ['#skills', 'Skills'],
+  ['#projects', 'Projects'],
+  ['#github-activity', 'GitHub Activity'],
+  ['#journey', 'Journey'],
+  ['#certifications', 'Certifications'],
+  ['#contact', 'Contact'],
 ]
 
 export default function CommandPalette() {

@@ -17,7 +17,7 @@ export default function Journey() {
     <section id="journey" ref={ref} className="scroll-mt-20 px-5 py-28 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1440px]">
         <Reveal>
-          <SectionMark index="04" label="Trajectory" />
+          <SectionMark index="05" label="Trajectory" />
           <h2 className="max-w-3xl font-display text-[clamp(2.5rem,4.5vw,4.2rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance">
             A path, not a résumé grid.
           </h2>

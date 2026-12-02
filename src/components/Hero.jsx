@@ -107,7 +107,7 @@ export default function Hero() {
             {letters.map((letter, index) => (
               <span key={`${letter}-${index}`} className="inline-block overflow-hidden align-bottom">
                 <motion.span
-                  className="inline-block bg-gradient-to-b from-white via-ink to-blue/80 bg-clip-text text-transparent"
+                  className="inline-block bg-gradient-to-b from-ink via-ink to-blue/85 bg-clip-text text-transparent"
                   initial={reduce ? false : { y: '112%' }}
                   animate={{ y: '0%' }}
                   transition={{

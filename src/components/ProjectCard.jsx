@@ -162,6 +162,9 @@ export default function ProjectCard({ project, index, onOpen }) {
                 <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
                 {project.category}
               </span>
+              <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[10px] font-medium tracking-wide text-mute">
+                {project.status}
+              </span>
             </div>
 
             <h3 className="mt-5 font-display text-3xl leading-[1.02] font-semibold tracking-tight text-ink sm:text-4xl">

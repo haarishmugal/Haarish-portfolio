@@ -73,6 +73,11 @@ export default function ProjectCaseStudy({ project, onClose }) {
                   {project.title}
                 </h2>
                 <p className="mt-2 font-serif text-xl italic text-mute">{project.subtitle}</p>
+                {(project.role || project.timeline) && (
+                  <p className="mt-3 font-mono text-[11px] tracking-[0.14em] text-cyan uppercase">
+                    {[project.role, project.timeline].filter(Boolean).join(' · ')}
+                  </p>
+                )}
               </div>
               <button
                 ref={closeButton}
@@ -84,6 +89,24 @@ export default function ProjectCaseStudy({ project, onClose }) {
                 <X size={18} />
               </button>
             </header>
+
+            {project.architectureFlow?.length > 0 && (
+              <section className="mb-7 rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-5" aria-labelledby="architecture-flow-title">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 id="architecture-flow-title" className="font-display text-lg font-semibold text-ink">System flow</h3>
+                  <p className="text-xs text-mute">{project.architectureEvidence}</p>
+                </div>
+                <ol aria-label={`${project.title} system flow`} className="mt-4 grid gap-3 md:grid-cols-3">
+                  {project.architectureFlow.map((step, index) => (
+                    <li key={step.label} className="min-w-0 rounded-xl border border-white/10 bg-void/60 p-4">
+                      <span className="font-mono text-[10px] tracking-[0.16em] text-blue">STEP 0{index + 1}</span>
+                      <h4 className="mt-2 font-display text-base font-semibold text-ink">{step.label}</h4>
+                      <p className="mt-1 text-xs leading-relaxed text-mute">{step.detail}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
 
             <div className="grid gap-6 sm:grid-cols-2">
               <section className="border-t border-white/10 pt-5">
@@ -108,6 +131,14 @@ export default function ProjectCaseStudy({ project, onClose }) {
                   ))}
                 </ul>
               </section>
+              {project.engineeringDecisions?.length > 0 && (
+                <section className="border-t border-white/10 pt-5 sm:col-span-2">
+                  <h3 className="font-display text-lg font-semibold text-ink">Engineering Decisions</h3>
+                  <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-mute">
+                    {project.engineeringDecisions.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </section>
+              )}
             </div>
 
             {(project.github || project.live) && (

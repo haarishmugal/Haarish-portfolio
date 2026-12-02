@@ -4,7 +4,15 @@ export const projects = [
     id: 'mobilex',
     number: '01',
     category: 'E-commerce | React',
-    status: 'Live Demo',
+    status: 'Public repo + live demo',
+    role: 'Frontend Developer · Solo Build',
+    timeline: 'Deployed on Vercel',
+    architectureEvidence: 'Flow verified against the public repository.',
+    architectureFlow: [
+      { label: 'Storefront UI', detail: 'Browse product categories, product details, cart, and checkout pages.' },
+      { label: 'Routes and cart state', detail: 'React Router handles pages; CartContext shares cart actions and totals.' },
+      { label: 'Browser storage', detail: 'The cart is saved in localStorage. No backend or payment service is present.' },
+    ],
     accent: 'blue',
     title: 'MobileX',
     subtitle: 'Mobile accessories storefront with cart and checkout flows',
@@ -14,6 +22,11 @@ export const projects = [
       'A storefront needs clear product discovery and a connected path from browsing to product details, cart management, and checkout.',
     architecture:
       'A React single-page application uses React Router for product, cart, and checkout routes. Shared cart state is managed with React Context and persisted in localStorage. The repository contains no backend or payment integration; checkout is a client-side demonstration.',
+    engineeringDecisions: [
+      'Centralized cart mutations and totals inside CartContext to avoid prop drilling across catalog, detail, and checkout views.',
+      'Persisted cart items in localStorage so user selections survive page reloads without requiring a backend database.',
+      'Kept product filtering and route transitions responsive with Tailwind CSS and Vite bundling.',
+    ],
     highlights: [
       'Browse product categories and open individual product detail pages',
       'Add items to the cart, adjust quantities, and retain cart state in localStorage',
@@ -29,7 +42,15 @@ export const projects = [
     id: 'garbage-collection',
     number: '02',
     category: 'Civic Tech | MERN Stack',
-    status: 'Resume Project',
+    status: 'Resume-described',
+    role: 'Full-Stack Developer · iMCA Project',
+    timeline: 'MERN Stack Build',
+    architectureEvidence: 'High-level flow summarized from the supplied resume; source code is not public.',
+    architectureFlow: [
+      { label: 'Role-based experiences', detail: 'Citizens report issues, collectors handle assigned tasks, and admins manage users and monitor work.' },
+      { label: 'REST API', detail: 'The resume describes a Node.js and Express backend for the application workflows.' },
+      { label: 'Application data', detail: 'MongoDB is listed in the resume as the project database.' },
+    ],
     accent: 'cyan',
     title: 'Online Garbage Collection System',
     subtitle: 'Role-based waste reporting and collection management',
@@ -39,6 +60,11 @@ export const projects = [
       'Communities need a clear way to report garbage issues, assign collection work, and monitor progress across citizens, field collectors, and administrators.',
     architecture:
       'The resume describes a MERN application with a React interface, Node.js and Express REST APIs, MongoDB data storage, and separate Citizen, Collector, and Admin workflows. The source repository is not currently linked from the public GitHub profile.',
+    engineeringDecisions: [
+      'Separated Citizen, Collector, and Admin portals with role-based access so each user group sees only relevant actions.',
+      'Structured Express.js REST endpoints and MongoDB persistence to track collection requests from submission through completion.',
+      'Built an admin overview for user management, task assignment, and collection analytics using React.js and Tailwind CSS.',
+    ],
     highlights: [
       'Citizens report garbage issues with location and waste details',
       'Collectors receive assigned tasks and track collection progress',

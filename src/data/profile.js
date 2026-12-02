@@ -1,10 +1,10 @@
 // Personal profile & links for the Digital Universe hero foundation.
 export const profile = {
   name: 'HAARISH MUGAL',
-  role: 'Aspiring MERN Stack Developer',
+  role: 'MERN Stack Developer',
   tagline: 'Building responsive web applications with the MERN stack.',
   intro:
-    'Aspiring MERN Stack Developer with hands-on experience building web applications using MongoDB, Express.js, React.js, and Node.js.',
+    'MERN Stack Developer with Integrated MCA (iMCA) studies and internship experience building full-stack web applications using MongoDB, Express.js, React.js, and Node.js.',
   github: 'https://github.com/haarishmugal',
   linkedin: 'https://in.linkedin.com/in/haarish-mugal-375250283',
   email: 'haarishmugal5@gmail.com',
@@ -24,15 +24,54 @@ export const about = {
     'MongoDB CRUD Operations',
   ],
   lead:
-    "I'm Haarish Mugal, an aspiring MERN Stack Developer with Integrated MCA studies and a focus on building practical web applications.",
+    "I'm Haarish Mugal, a MERN Stack Developer with Integrated MCA (iMCA) training and hands-on internship experience building practical web applications.",
   body:
-    'My experience includes responsive React interfaces, reusable components, REST API integration, Node.js and Express backend features, and MongoDB CRUD operations. I also work with Tailwind CSS, Bootstrap, Git, Postman, JSON, JWT authentication, React Router, and Agile practices, with knowledge of OOP, basic data structures and algorithms, debugging, and team collaboration.',
+    'My work spans responsive React interfaces, reusable UI components, REST API integration, Node.js and Express backend features, and MongoDB CRUD operations. I also work with Tailwind CSS, Bootstrap, React Router, JWT authentication, Postman, JSON, Git, and Agile workflows, backed by OOP, basic data structures and algorithms, debugging, and team code reviews.',
   telemetry: [
-    { label: 'Role', value: 'Aspiring MERN Stack Developer' },
+    { label: 'Availability', value: 'Open to MERN / React Roles' },
     { label: 'Education', value: 'Integrated MCA · 2021–2026' },
     { label: 'Based in', value: 'Ahmedabad, India' },
   ],
 }
+
+export const certifications = [
+  {
+    id: 'google-ux',
+    code: 'CERT // 01',
+    title: 'Foundations of User Experience (UX) Design',
+    issuer: 'Google',
+    focus: 'UX Research · Wireframing · User Flows',
+    summary:
+      'Completed foundational UX design training covering user-centered design principles, accessibility, usability, and interface structure.',
+  },
+  {
+    id: 'akamai-net',
+    code: 'CERT // 02',
+    title: 'Networking Fundamentals',
+    issuer: 'Akamai Technologies',
+    focus: 'HTTP/S · DNS · Web Infrastructure',
+    summary:
+      'Studied core computer networking concepts, web delivery protocols, and how client-server traffic travels across modern applications.',
+  },
+  {
+    id: 'umich-html5',
+    code: 'CERT // 03',
+    title: 'Introduction to HTML5',
+    issuer: 'University of Michigan',
+    focus: 'Semantic Markup · Accessibility · Standards',
+    summary:
+      'Built strong semantic HTML5 structure, accessible document semantics, and standards-compliant markup practices.',
+  },
+  {
+    id: 'coursera-prompt',
+    code: 'CERT // 04',
+    title: 'Prompt Engineering with GPT: Programming for Custom Content',
+    issuer: 'Coursera',
+    focus: 'Structured Prompting · Developer Workflows',
+    summary:
+      'Learned structured prompt design and programmatic patterns for integrating generative AI into custom content and developer workflows.',
+  },
+]
 
 export const signals = [
   {

@@ -26,7 +26,7 @@ export default function Projects() {
         <Reveal>
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div className="max-w-3xl">
-              <SectionMark index="02" label="Selected Universe" />
+              <SectionMark index="03" label="Selected Universe" />
               <h2 className="font-display text-[clamp(2.3rem,5vw,4.25rem)] leading-[0.96] font-bold tracking-[-0.04em] text-ink">
                 Engineered Systems{' '}
                 <span className="font-serif font-normal text-blue italic">&amp; Launches</span>

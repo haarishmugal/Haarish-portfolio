@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const IDS = ['about', 'skills', 'projects', 'journey', 'contact']
+const IDS = ['about', 'skills', 'projects', 'github-activity', 'journey', 'certifications', 'contact']
 
 export default function useActiveSection() {
   const [active, setActive] = useState('')
