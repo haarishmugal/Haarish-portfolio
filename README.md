@@ -25,7 +25,8 @@ npm run preview
 
 Project details are maintained in `src/data/projects.js`. The public project links are checked against the owner's public GitHub repositories:
 
-- **MobileX**: [source repository](https://github.com/haarishmugal/mobilex) | [live demo](https://mobilex-pi.vercel.app). React storefront with product/category browsing, product details, cart state saved to localStorage, and a client-side checkout demo. It has no backend or real payment processing.
+- **Zainab Seafoods**: [source repository](https://github.com/haarishmugal/Zainab-seafoods) | [live demo](https://zainabseafoods.vercel.app). B2B frozen seafood export platform built with Next.js, TypeScript, Tailwind CSS, and Framer Motion featuring a 39-product catalog (`GET /api/products`) and export quote inquiry API (`POST /api/inquiry`).
+- **MobileX**: [source repository](https://github.com/haarishmugal/mobilex) | [live demo](https://mobilex-pi.vercel.app). Responsive mobile accessories storefront built with React, React Router, Context API, Tailwind CSS, and Vercel serverless endpoints (`/api/products`, `/api/pincode`, `/api/create-order`, `/api/verify-payment`) for server-verified order totals, PIN serviceability checks, and Razorpay signature verification.
 - **Online Garbage Collection System**: described in the supplied resume as a MERN application with Citizen, Collector, and Admin roles. A public source repository or live deployment is not currently linked, so the portfolio does not claim a fabricated URL.
 
 Project artwork in the portfolio is an illustration, not a capture of the deployed site. Replace it with an authentic, optimized screenshot when one is available. Avoid presenting placeholder checkout data or decorative mockup metrics as measured production results.

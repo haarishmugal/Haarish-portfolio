@@ -1,3 +1,132 @@
+function ZainabSeafoodsPreview({ title }) {
+  return (
+    <svg viewBox="0 0 800 500" className="h-full w-full" role="img" aria-label={`${title} interface preview`}>
+      <defs>
+        <linearGradient id="zs-bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#051326" />
+          <stop offset="55%" stopColor="#0A2540" />
+          <stop offset="100%" stopColor="#040b18" />
+        </linearGradient>
+        <radialGradient id="zs-glow" cx="76%" cy="28%" r="52%">
+          <stop offset="0%" stopColor="rgba(56,189,248,0.28)" />
+          <stop offset="55%" stopColor="rgba(224,122,95,0.12)" />
+          <stop offset="100%" stopColor="transparent" />
+        </radialGradient>
+        <linearGradient id="zs-card" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="rgba(255,255,255,0.07)" />
+          <stop offset="100%" stopColor="rgba(255,255,255,0.02)" />
+        </linearGradient>
+      </defs>
+
+      <rect width="800" height="500" fill="url(#zs-bg)" />
+      <rect width="800" height="500" fill="url(#zs-glow)" />
+
+      {/* Subtle maritime grid */}
+      <g stroke="rgba(56,189,248,0.06)" strokeWidth="1">
+        {[100, 200, 300, 400, 500, 600, 700].map((x) => (
+          <line key={`zv-${x}`} x1={x} y1="0" x2={x} y2="500" />
+        ))}
+        {[100, 200, 300, 400].map((y) => (
+          <line key={`zh-${y}`} x1="0" y1={y} x2="800" y2={y} />
+        ))}
+      </g>
+
+      {/* Top navigation bar */}
+      <rect x="36" y="28" width="728" height="44" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(56,189,248,0.16)" />
+      <text x="58" y="55" fill="#eef1fa" fontSize="12" fontWeight="700" letterSpacing="2.4" fontFamily="Syne, sans-serif">
+        ZAINAB SEAFOODS
+      </text>
+      <text x="275" y="54" fill="#9ba3bc" fontSize="11" fontFamily="Outfit, sans-serif">
+        Products (39)
+      </text>
+      <text x="370" y="54" fill="#9ba3bc" fontSize="11" fontFamily="Outfit, sans-serif">
+        Quality &amp; HACCP
+      </text>
+      <rect x="618" y="37" width="130" height="26" rx="13" fill="rgba(224,122,95,0.18)" stroke="rgba(224,122,95,0.55)" />
+      <text x="683" y="54" textAnchor="middle" fill="#ffd8ce" fontSize="10" letterSpacing="1" fontFamily="Outfit, sans-serif">
+        EXPORT QUOTE
+      </text>
+
+      {/* Hero export banner */}
+      <rect x="36" y="90" width="466" height="214" rx="18" fill="url(#zs-card)" stroke="rgba(56,189,248,0.24)" />
+      <rect x="60" y="112" width="234" height="20" rx="10" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.32)" />
+      <text x="74" y="125" fill="#38BDF8" fontSize="8.5" letterSpacing="1.6" fontFamily="JetBrains Mono, monospace">
+        EU APPROVED · HACCP · FAO AREA 51
+      </text>
+      <text x="60" y="164" fill="#eef1fa" fontSize="24" fontWeight="700" fontFamily="Syne, sans-serif">
+        Frozen Seafood Export
+      </text>
+      <text x="60" y="194" fill="#38BDF8" fontSize="22" fontWeight="600" fontFamily="Syne, sans-serif">
+        Veraval, India
+      </text>
+      <text x="60" y="224" fill="#9ba3bc" fontSize="11.5" fontFamily="Outfit, sans-serif">
+        IQF &amp; Block Frozen Fin Fish, Cephalopods, and Shrimps.
+      </text>
+      <rect x="60" y="246" width="142" height="34" rx="17" fill="#38BDF8" />
+      <text x="131" y="267" textAnchor="middle" fill="#04101f" fontSize="11" fontWeight="600" fontFamily="Outfit, sans-serif">
+        Explore Catalog
+      </text>
+      <rect x="214" y="246" width="136" height="34" rx="17" fill="rgba(224,122,95,0.9)" />
+      <text x="282" y="267" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="600" fontFamily="Outfit, sans-serif">
+        Request RFQ
+      </text>
+
+      {/* Cold-chain / container telemetry card */}
+      <rect x="520" y="90" width="244" height="214" rx="18" fill="url(#zs-card)" stroke="rgba(56,189,248,0.22)" />
+      <text x="542" y="122" fill="#38BDF8" fontSize="9.5" letterSpacing="1.8" fontFamily="JetBrains Mono, monospace">
+        EXPORT TELEMETRY
+      </text>
+      {[
+        { y: 146, label: 'COLD CHAIN', val: '-18°C / -40°C' },
+        { y: 194, label: 'CONTAINER', val: '20ft / 40ft FCL' },
+        { y: 242, label: 'INQUIRY API', val: 'POST /api/inquiry' },
+      ].map((row) => (
+        <g key={row.label}>
+          <rect x="540" y={row.y} width="204" height="38" rx="10" fill="rgba(4,12,28,0.55)" stroke="rgba(255,255,255,0.08)" />
+          <text x="554" y={row.y + 15} fill="#9ba3bc" fontSize="8" letterSpacing="1.3" fontFamily="JetBrains Mono, monospace">
+            {row.label}
+          </text>
+          <text x="554" y={row.y + 30} fill="#eef1fa" fontSize="11" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+            {row.val}
+          </text>
+        </g>
+      ))}
+
+      {/* Product category cards */}
+      {[
+        { x: 36, name: 'Fin Fish (28)', spec: 'Ribbon Fish · Pomfret', badge: 'BLOCK / PLATE', accent: '#38BDF8' },
+        { x: 286, name: 'Cephalopods (3)', spec: 'Whole Squid · Cuttlefish', badge: 'IQF / BLOCK', accent: '#9ad7e4' },
+        { x: 536, name: 'Crustaceans (4)', spec: 'Blanched IQF Shrimps', badge: 'IQF / IWP', accent: '#E07A5F' },
+      ].map((item) => (
+        <g key={item.name}>
+          <rect
+            x={item.x}
+            y="322"
+            width="228"
+            height="146"
+            rx="16"
+            fill="rgba(255,255,255,0.03)"
+            stroke="rgba(255,255,255,0.09)"
+          />
+          <rect x={item.x + 18} y="340" width="96" height="18" rx="9" fill="rgba(56,189,248,0.12)" />
+          <text x={item.x + 28} y="352" fill={item.accent} fontSize="8.5" letterSpacing="1.1" fontFamily="JetBrains Mono, monospace">
+            {item.badge}
+          </text>
+          <text x={item.x + 18} y="392" fill="#eef1fa" fontSize="15" fontWeight="600" fontFamily="Syne, sans-serif">
+            {item.name}
+          </text>
+          <text x={item.x + 18} y="416" fill="#9ba3bc" fontSize="11" fontFamily="Outfit, sans-serif">
+            {item.spec}
+          </text>
+          <text x={item.x + 18} y="446" fill={item.accent} fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+            /products/[slug]
+          </text>
+        </g>
+      ))}
+    </svg>
+  )
+}
+
 function MobileXPreview({ title }) {
   return (
     <svg viewBox="0 0 800 500" className="h-full w-full" role="img" aria-label={`${title} interface preview`}>
@@ -294,6 +423,7 @@ function PlaceholderPreview({ title }) {
 }
 
 export default function ProjectArt({ id, title }) {
+  if (id === 'zainab-seafoods') return <ZainabSeafoodsPreview title={title} />
   if (id === 'mobilex') return <MobileXPreview title={title} />
   if (id === 'garbage-collection') return <GarbageCollectionPreview title={title} />
   return <PlaceholderPreview title={title} />

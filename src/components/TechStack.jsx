@@ -39,6 +39,21 @@ function SkillGlyph({ id, className = 'h-4 w-4' }) {
           <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" />
         </svg>
       )
+    case 'nextjs':
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M8.5 16V8l8.2 10.5M15.5 8v4.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    case 'typescript':
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+          <path d="M7.5 10.5h4.5M9.75 10.5V17" strokeLinecap="round" />
+          <path d="M17 11c-.4-.4-1-.6-1.6-.5-.8.1-1.3.7-1.2 1.4.2 1.1 2.8.9 2.8 2.4 0 .9-.8 1.5-1.9 1.5-.7 0-1.3-.3-1.7-.8" strokeLinecap="round" />
+        </svg>
+      )
     case 'javascript':
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">

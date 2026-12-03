@@ -1,4 +1,4 @@
-// Education, experience, and project milestones from Haarish's resume.
+// Education, experience, and project milestones from Haarish's resume and GitHub launches.
 export const journey = [
   {
     phase: '01',
@@ -17,5 +17,11 @@ export const journey = [
     kicker: 'Full-Stack Project · MERN',
     title: 'Online Garbage Collection System',
     text: 'Built a waste collection management application with role-based access for Admin, Collector, and Citizen users, using React, Node.js, Express, and MongoDB.',
+  },
+  {
+    phase: '04',
+    kicker: 'Recent GitHub Launches · 2026',
+    title: 'Zainab Seafoods & MobileX',
+    text: 'Shipped a Next.js + TypeScript B2B frozen seafood export catalog with inquiry APIs (Zainab Seafoods) and upgraded MobileX with Vercel serverless pricing, PIN serviceability, and Razorpay verification endpoints.',
   },
 ]

@@ -1,4 +1,4 @@
-// Twelve resume-backed skills feed the two-ring interactive stack visualization.
+// Core skills feeding the two-ring interactive stack visualization.
 export const stackLayers = ['All', 'Frontend', 'Backend', 'Database', 'Workflow']
 
 export const stack = [
@@ -8,8 +8,26 @@ export const stack = [
     layer: 'Frontend',
     role: 'UI Library',
     accent: 'cyan',
-    pairsWith: ['JavaScript', 'React Router', 'Tailwind CSS'],
+    pairsWith: ['Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'],
     note: 'Build responsive application interfaces with reusable React components and state-driven views.',
+  },
+  {
+    id: 'nextjs',
+    name: 'Next.js',
+    layer: 'Frontend',
+    role: 'Full-Stack React',
+    accent: 'blue',
+    pairsWith: ['React.js', 'TypeScript', 'REST APIs'],
+    note: 'Ship App Router applications with dynamic routes, server components, and integrated API route handlers.',
+  },
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    layer: 'Frontend',
+    role: 'Typed Language',
+    accent: 'cyan',
+    pairsWith: ['Next.js', 'React.js', 'JavaScript'],
+    note: 'Model product catalogs, API payloads, and UI props with strict TypeScript interfaces.',
   },
   {
     id: 'javascript',
@@ -17,7 +35,7 @@ export const stack = [
     layer: 'Frontend',
     role: 'ES6+ Language',
     accent: 'violet',
-    pairsWith: ['React.js', 'Node.js'],
+    pairsWith: ['React.js', 'Node.js', 'TypeScript'],
     note: 'Use JavaScript (ES6+) across frontend interactions, async API calls, and backend logic.',
   },
   {
@@ -26,8 +44,8 @@ export const stack = [
     layer: 'Backend',
     role: 'JavaScript Runtime',
     accent: 'blue',
-    pairsWith: ['Express.js', 'JavaScript'],
-    note: 'Implement server-side application features and REST API services in JavaScript.',
+    pairsWith: ['Express.js', 'JavaScript', 'REST APIs'],
+    note: 'Implement server-side application features, serverless handlers, and REST API services in JavaScript.',
   },
   {
     id: 'express',
@@ -53,7 +71,7 @@ export const stack = [
     layer: 'Frontend',
     role: 'CSS Framework',
     accent: 'cyan',
-    pairsWith: ['React.js', 'HTML5 & CSS3'],
+    pairsWith: ['React.js', 'Next.js', 'HTML5 & CSS3'],
     note: 'Build responsive, mobile-first interfaces rapidly with utility-based styling.',
   },
   {
@@ -63,7 +81,7 @@ export const stack = [
     role: 'Client Routing',
     accent: 'blue',
     pairsWith: ['React.js', 'JavaScript'],
-    note: 'Structure multi-page SPA navigation, dynamic product views, and protected routes.',
+    note: 'Structure multi-page SPA navigation, dynamic product views, and checkout routes.',
   },
   {
     id: 'htmlcss',
@@ -80,8 +98,8 @@ export const stack = [
     layer: 'Backend',
     role: 'API Integration',
     accent: 'cyan',
-    pairsWith: ['Express.js', 'React.js', 'Postman'],
-    note: 'Design and connect JSON REST endpoints between React frontends and Express backends.',
+    pairsWith: ['Express.js', 'Next.js', 'Postman'],
+    note: 'Design and connect JSON REST endpoints between React/Next.js frontends and server backends.',
   },
   {
     id: 'jwt',
@@ -107,19 +125,19 @@ export const stack = [
     layer: 'Workflow',
     role: 'Version Control',
     accent: 'violet',
-    pairsWith: ['JavaScript', 'React.js'],
+    pairsWith: ['JavaScript', 'React.js', 'Next.js'],
     note: 'Manage branches, collaborate in team code reviews, and ship code with Git and GitHub.',
   },
 ]
 
 export const supportingPractices = [
+  'Vercel Serverless',
+  'Vitest & Testing Library',
+  'Razorpay Integration',
   'Bootstrap',
-  'JSON',
   'Context API / State Management',
   'CRUD Operations',
   'Object-Oriented Programming (OOP)',
-  'Data Structures & Algorithms (Basic)',
-  'Debugging & Testing',
+  'Data Structures & Algorithms',
   'Agile Development',
-  'Visual Studio Code',
 ]

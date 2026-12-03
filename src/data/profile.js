@@ -26,7 +26,7 @@ export const about = {
   lead:
     "I'm Haarish Mugal, a MERN Stack Developer with Integrated MCA (iMCA) training and hands-on internship experience building practical web applications.",
   body:
-    'My work spans responsive React interfaces, reusable UI components, REST API integration, Node.js and Express backend features, and MongoDB CRUD operations. I also work with Tailwind CSS, Bootstrap, React Router, JWT authentication, Postman, JSON, Git, and Agile workflows, backed by OOP, basic data structures and algorithms, debugging, and team code reviews.',
+    'My work spans responsive React and Next.js interfaces, TypeScript, reusable UI components, REST API integration, Node.js and Express backend features, and MongoDB CRUD operations. I also work with Tailwind CSS, Bootstrap, React Router, JWT authentication, serverless API routes, Postman, Git, and Agile workflows, backed by OOP, data structures and algorithms, debugging, and team code reviews.',
   telemetry: [
     { label: 'Availability', value: 'Open to MERN / React Roles' },
     { label: 'Education', value: 'Integrated MCA · 2021–2026' },

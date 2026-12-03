@@ -117,7 +117,13 @@ export default function ProjectCard({ project, index, onOpen }) {
                   <span className="h-2.5 w-2.5 rounded-full bg-white/15 transition-colors group-hover:bg-violet/70" />
                   <span className="h-2.5 w-2.5 rounded-full bg-white/15 transition-colors group-hover:bg-cyan/70" />
                   <span className="ml-2 font-mono text-[10px] tracking-[0.16em] text-mute/70">
-                    {project.id === 'mobilex' ? 'mobilex storefront' : project.id === 'garbage-collection' ? 'resume project overview' : `project://${project.id}`}
+                    {project.id === 'zainab-seafoods'
+                      ? 'zainabseafoods.vercel.app'
+                      : project.id === 'mobilex'
+                        ? 'mobilex-pi.vercel.app'
+                        : project.id === 'garbage-collection'
+                          ? 'resume project overview'
+                          : `project://${project.id}`}
                   </span>
                 </div>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-mute uppercase">
@@ -178,11 +184,6 @@ export default function ProjectCard({ project, index, onOpen }) {
             <p className="mt-4 text-sm leading-relaxed text-mute sm:text-[15px]">
               {project.description}
             </p>
-            {!showScreenshot && (
-              <p className="mt-2 text-xs leading-relaxed text-mute/80">
-                Illustration only; a real project screenshot is not available in the linked repository.
-              </p>
-            )}
 
             <button type="button" onClick={() => onOpen(project)} aria-haspopup="dialog" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-blue/35 bg-blue/10 px-4 py-2 text-xs font-semibold tracking-wide text-blue transition-colors hover:border-blue hover:bg-blue/15">
               Read case study <ExternalLink size={13} />

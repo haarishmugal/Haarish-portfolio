@@ -1,12 +1,32 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { projects } from '../data/projects'
 import ProjectCard from './ProjectCard'
 import ProjectCaseStudy from './ProjectCaseStudy'
 import Reveal from './Reveal'
 import SectionMark from './SectionMark'
 
+const FILTERS = ['All', 'Live Deployed', 'Full-Stack / API', 'MERN']
+
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(null)
+  const [filter, setFilter] = useState('All')
+
+  useEffect(() => {
+    const handleOpenProject = (event) => {
+      const target = projects.find((item) => item.id === event.detail)
+      if (target) setActiveProject(target)
+    }
+    window.addEventListener('portfolio:open-project', handleOpenProject)
+    return () => window.removeEventListener('portfolio:open-project', handleOpenProject)
+  }, [])
+
+  const filteredProjects = projects.filter((project) => {
+    if (filter === 'All') return true
+    if (filter === 'Live Deployed') return Boolean(project.live)
+    return project.filterGroup === filter
+  })
+
   return (
     <section
       id="projects"
@@ -34,13 +54,49 @@ export default function Projects() {
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-mute md:text-right sm:text-[15px]">
-              A live React storefront and a resume-listed MERN civic workflow project, with public code and demo availability shown clearly for each.
+              Deployed Next.js, React, and serverless API builds synced from GitHub alongside my resume-listed MERN civic project.
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-14 space-y-10 md:mt-18 md:space-y-14">
-          {projects.map((project, index) => (
+        <Reveal delay={0.08}>
+          <div
+            className="mt-10 flex flex-wrap items-center gap-2 border-y border-white/10 py-4"
+            role="group"
+            aria-label="Filter projects by category"
+          >
+            <span className="mr-2 font-mono text-[10px] tracking-[0.24em] text-mute uppercase">
+              Scope
+            </span>
+            {FILTERS.map((item) => {
+              const selected = filter === item
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setFilter(item)}
+                  aria-pressed={selected}
+                  className={`relative rounded-full px-3.5 py-1.5 text-xs tracking-wide transition-colors ${
+                    selected ? 'text-ink' : 'text-mute hover:text-ink'
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="projects-filter-pill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 -z-10 rounded-full border border-blue/50 bg-blue/12"
+                      aria-hidden="true"
+                    />
+                  )}
+                  {item}
+                </button>
+              )
+            })}
+          </div>
+        </Reveal>
+
+        <div className="mt-12 space-y-10 md:mt-16 md:space-y-14">
+          {filteredProjects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} onOpen={setActiveProject} />
           ))}
         </div>
