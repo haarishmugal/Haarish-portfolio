@@ -14,9 +14,9 @@ export const journey = [
   },
   {
     phase: '03',
-    kicker: 'Full-Stack Project · MERN',
-    title: 'Online Garbage Collection System',
-    text: 'Built a waste collection management application with role-based access for Admin, Collector, and Citizen users, using React, Node.js, Express, and MongoDB.',
+    kicker: 'Full-Stack MERN · Open Source',
+    title: 'EcoTrack (Online Garbage Collection)',
+    text: 'Published the full MERN municipal waste management platform on GitHub featuring role-based Citizen, Collector, and Admin portals, Leaflet GPS maps, Recharts analytics, JWT auth, Multer cleanup proof uploads, and automated SLA dispatch.',
   },
   {
     phase: '04',

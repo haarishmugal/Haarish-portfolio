@@ -243,7 +243,7 @@ function MobileXPreview({ title }) {
   )
 }
 
-function GarbageCollectionPreview({ title }) {
+function EcoTrackPreview({ title }) {
   return (
     <svg viewBox="0 0 800 500" className="h-full w-full" role="img" aria-label={`${title} telemetry preview`}>
       <defs>
@@ -253,8 +253,8 @@ function GarbageCollectionPreview({ title }) {
           <stop offset="100%" stopColor="#060814" />
         </linearGradient>
         <radialGradient id="gc-glow" cx="35%" cy="48%" r="52%">
-          <stop offset="0%" stopColor="rgba(154,215,228,0.24)" />
-          <stop offset="55%" stopColor="rgba(124,155,255,0.12)" />
+          <stop offset="0%" stopColor="rgba(139,92,246,0.24)" />
+          <stop offset="55%" stopColor="rgba(154,215,228,0.14)" />
           <stop offset="100%" stopColor="transparent" />
         </radialGradient>
       </defs>
@@ -266,14 +266,14 @@ function GarbageCollectionPreview({ title }) {
       <rect x="34" y="28" width="732" height="44" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" />
       <circle cx="56" cy="50" r="5" fill="#9ad7e4" />
       <text x="72" y="54" fill="#eef1fa" fontSize="12" fontWeight="600" letterSpacing="1.8" fontFamily="Syne, sans-serif">
-        CIVIC WASTE DISPATCH
+        ECOTRACK · SMART SLA DISPATCH
       </text>
-      <rect x="614" y="38" width="134" height="24" rx="12" fill="rgba(154,215,228,0.14)" stroke="rgba(154,215,228,0.35)" />
-      <text x="681" y="54" textAnchor="middle" fill="#9ad7e4" fontSize="10" fontFamily="JetBrains Mono, monospace">
-        LIVE TRACKING
+      <rect x="596" y="38" width="152" height="24" rx="12" fill="rgba(139,92,246,0.16)" stroke="rgba(139,92,246,0.42)" />
+      <text x="672" y="54" textAnchor="middle" fill="#c4b5fd" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+        LEAFLET + RECHARTS
       </text>
 
-      {/* Left live route map */}
+      {/* Left live Leaflet ward map */}
       <rect x="34" y="88" width="466" height="380" rx="18" fill="rgba(255,255,255,0.025)" stroke="rgba(154,215,228,0.2)" />
       <g stroke="rgba(154,215,228,0.07)" strokeWidth="1">
         {[114, 194, 274, 354, 434].map((x) => (
@@ -295,22 +295,22 @@ function GarbageCollectionPreview({ title }) {
       <path
         d="M 118 358 C 195 384, 300 374, 418 318"
         fill="none"
-        stroke="#7c9bff"
+        stroke="#8b5cf6"
         strokeWidth="1.6"
         strokeDasharray="6 6"
       />
 
       {/* Map Nodes */}
       {[
-        { cx: 118, cy: 358, label: 'CITIZEN REPORT', color: '#7c9bff' },
-        { cx: 256, cy: 204, label: 'ZONE 04 HUB', color: '#9ad7e4' },
-        { cx: 444, cy: 152, label: 'COLLECTOR UNIT', color: '#8b5cf6' },
+        { cx: 118, cy: 358, label: 'GPS PIN · +10 PTS', color: '#7c9bff' },
+        { cx: 256, cy: 204, label: 'WARD 02 DEPOT', color: '#9ad7e4' },
+        { cx: 444, cy: 152, label: 'AUTO-ASSIGNED', color: '#8b5cf6' },
       ].map((node) => (
         <g key={node.label}>
           <circle cx={node.cx} cy={node.cy} r="22" fill={node.color} fillOpacity="0.14" stroke={node.color} strokeOpacity="0.45" />
           <circle cx={node.cx} cy={node.cy} r="7" fill={node.color} />
-          <rect x={node.cx - 56} y={node.cy + 28} width="112" height="22" rx="6" fill="#060a18" stroke="rgba(255,255,255,0.12)" />
-          <text x={node.cx} y={node.cy + 43} textAnchor="middle" fill="#eef1fa" fontSize="9" letterSpacing="1" fontFamily="JetBrains Mono, monospace">
+          <rect x={node.cx - 60} y={node.cy + 28} width="120" height="22" rx="6" fill="#060a18" stroke="rgba(255,255,255,0.12)" />
+          <text x={node.cx} y={node.cy + 43} textAnchor="middle" fill="#eef1fa" fontSize="8.5" letterSpacing="0.9" fontFamily="JetBrains Mono, monospace">
             {node.label}
           </text>
         </g>
@@ -319,20 +319,20 @@ function GarbageCollectionPreview({ title }) {
       {/* Right queue & status panels */}
       <rect x="518" y="88" width="248" height="114" rx="16" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.09)" />
       <text x="538" y="116" fill="#9ba3bc" fontSize="10" letterSpacing="1.8" fontFamily="JetBrains Mono, monospace">
-        TASK STATUS OVERVIEW
+        ROLE PORTALS · JWT AUTH
       </text>
-      <text x="538" y="156" fill="#eef1fa" fontSize="27" fontWeight="700" fontFamily="Syne, sans-serif">
-        Admin Dashboard
+      <text x="538" y="156" fill="#eef1fa" fontSize="24" fontWeight="700" fontFamily="Syne, sans-serif">
+        Citizen · Collector
       </text>
-      <text x="538" y="181" fill="#9ba3bc" fontSize="10" fontFamily="JetBrains Mono, monospace">
-        USERS / COLLECTION REQUESTS / REPORTS
+      <text x="538" y="181" fill="#9ad7e4" fontSize="10" fontFamily="JetBrains Mono, monospace">
+        24H / 48H / 72H SLA · PROOF UPLOAD
       </text>
 
       {/* Active requests feed */}
       {[
-        { y: 218, id: '#REQ-408', zone: 'Sector 04 · Recyclables', badge: 'EN ROUTE', color: '#9ad7e4' },
-        { y: 304, id: '#REQ-407', zone: 'Sector 02 · Organic', badge: 'ASSIGNED', color: '#7c9bff' },
-        { y: 390, id: '#REQ-406', zone: 'Sector 07 · General', badge: 'CLOSED', color: '#8b5cf6' },
+        { y: 218, id: '#ECO-104', zone: 'Ward 02 · Cleanup Proof', badge: 'RESOLVED', color: '#9ad7e4' },
+        { y: 304, id: '#ECO-103', zone: 'Ward 01 · High Severity', badge: 'IN PROGRESS', color: '#7c9bff' },
+        { y: 390, id: '#ECO-102', zone: 'Ward 03 · Smart Dispatch', badge: 'ASSIGNED', color: '#8b5cf6' },
       ].map((ticket) => (
         <g key={ticket.id}>
           <rect
@@ -347,8 +347,8 @@ function GarbageCollectionPreview({ title }) {
           <text x="536" y={ticket.y + 28} fill="#eef1fa" fontSize="12" fontWeight="600" fontFamily="JetBrains Mono, monospace">
             {ticket.id}
           </text>
-          <rect x="668" y={ticket.y + 14} width="80" height="20" rx="10" fill="rgba(255,255,255,0.05)" stroke={ticket.color} strokeOpacity="0.5" />
-          <text x="708" y={ticket.y + 27} textAnchor="middle" fill={ticket.color} fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+          <rect x="660" y={ticket.y + 14} width="88" height="20" rx="10" fill="rgba(255,255,255,0.05)" stroke={ticket.color} strokeOpacity="0.5" />
+          <text x="704" y={ticket.y + 27} textAnchor="middle" fill={ticket.color} fontSize="8.5" fontFamily="JetBrains Mono, monospace">
             {ticket.badge}
           </text>
           <text x="536" y={ticket.y + 54} fill="#9ba3bc" fontSize="11.5" fontFamily="Outfit, sans-serif">
@@ -423,8 +423,8 @@ function PlaceholderPreview({ title }) {
 }
 
 export default function ProjectArt({ id, title }) {
+  if (id === 'ecotrack') return <EcoTrackPreview title={title} />
   if (id === 'zainab-seafoods') return <ZainabSeafoodsPreview title={title} />
   if (id === 'mobilex') return <MobileXPreview title={title} />
-  if (id === 'garbage-collection') return <GarbageCollectionPreview title={title} />
   return <PlaceholderPreview title={title} />
 }

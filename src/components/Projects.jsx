@@ -8,6 +8,12 @@ import SectionMark from './SectionMark'
 
 const FILTERS = ['All', 'Live Deployed', 'Full-Stack / API', 'MERN']
 
+function matchesFilter(project, item) {
+  if (item === 'All') return true
+  if (item === 'Live Deployed') return Boolean(project.live)
+  return project.scopes?.includes(item)
+}
+
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(null)
   const [filter, setFilter] = useState('All')
@@ -21,11 +27,7 @@ export default function Projects() {
     return () => window.removeEventListener('portfolio:open-project', handleOpenProject)
   }, [])
 
-  const filteredProjects = projects.filter((project) => {
-    if (filter === 'All') return true
-    if (filter === 'Live Deployed') return Boolean(project.live)
-    return project.filterGroup === filter
-  })
+  const filteredProjects = projects.filter((project) => matchesFilter(project, filter))
 
   return (
     <section
@@ -54,7 +56,7 @@ export default function Projects() {
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-mute md:text-right sm:text-[15px]">
-              Deployed Next.js, React, and serverless API builds synced from GitHub alongside my resume-listed MERN civic project.
+              Open-source MERN, Next.js, and React full-stack applications synced directly from my public GitHub repositories.
             </p>
           </div>
         </Reveal>
@@ -70,13 +72,14 @@ export default function Projects() {
             </span>
             {FILTERS.map((item) => {
               const selected = filter === item
+              const count = projects.filter((project) => matchesFilter(project, item)).length
               return (
                 <button
                   key={item}
                   type="button"
                   onClick={() => setFilter(item)}
                   aria-pressed={selected}
-                  className={`relative rounded-full px-3.5 py-1.5 text-xs tracking-wide transition-colors ${
+                  className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs tracking-wide transition-colors ${
                     selected ? 'text-ink' : 'text-mute hover:text-ink'
                   }`}
                 >
@@ -88,7 +91,8 @@ export default function Projects() {
                       aria-hidden="true"
                     />
                   )}
-                  {item}
+                  <span>{item}</span>
+                  <span className="font-mono text-[10px] text-mute">{count}</span>
                 </button>
               )
             })}

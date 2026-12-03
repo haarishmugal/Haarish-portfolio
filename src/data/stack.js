@@ -54,7 +54,7 @@ export const stack = [
     role: 'API Framework',
     accent: 'violet',
     pairsWith: ['Node.js', 'MongoDB', 'REST APIs'],
-    note: 'Build structured RESTful API routes, middleware, and role-based endpoints with Express.js.',
+    note: 'Build structured RESTful API routes, middleware, Multer uploads, and role-based endpoints with Express.',
   },
   {
     id: 'mongodb',
@@ -63,7 +63,7 @@ export const stack = [
     role: 'Document Database',
     accent: 'blue',
     pairsWith: ['Node.js', 'Express.js'],
-    note: 'Model application data and perform CRUD operations with MongoDB.',
+    note: 'Model schemas with Mongoose, track counters/SLAs, and perform CRUD operations in MongoDB.',
   },
   {
     id: 'tailwind',
@@ -81,7 +81,7 @@ export const stack = [
     role: 'Client Routing',
     accent: 'blue',
     pairsWith: ['React.js', 'JavaScript'],
-    note: 'Structure multi-page SPA navigation, dynamic product views, and checkout routes.',
+    note: 'Structure multi-page SPA navigation, role-protected dashboards, and checkout routes.',
   },
   {
     id: 'htmlcss',
@@ -99,7 +99,7 @@ export const stack = [
     role: 'API Integration',
     accent: 'cyan',
     pairsWith: ['Express.js', 'Next.js', 'Postman'],
-    note: 'Design and connect JSON REST endpoints between React/Next.js frontends and server backends.',
+    note: 'Design and connect JSON REST endpoints with Axios interceptors and server-side validation.',
   },
   {
     id: 'jwt',
@@ -108,7 +108,7 @@ export const stack = [
     role: 'Authentication',
     accent: 'violet',
     pairsWith: ['Express.js', 'Node.js'],
-    note: 'Secure role-based workflows and protected API routes using JSON Web Tokens.',
+    note: 'Secure role-based Citizen, Collector, and Admin routes using JSON Web Tokens and bcryptjs.',
   },
   {
     id: 'postman',
@@ -131,13 +131,13 @@ export const stack = [
 ]
 
 export const supportingPractices = [
+  'Mongoose ODM',
+  'Leaflet & Recharts',
+  'Multer & Axios',
   'Vercel Serverless',
   'Vitest & Testing Library',
   'Razorpay Integration',
-  'Bootstrap',
   'Context API / State Management',
-  'CRUD Operations',
-  'Object-Oriented Programming (OOP)',
-  'Data Structures & Algorithms',
+  'OOP & DSA',
   'Agile Development',
 ]

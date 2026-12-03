@@ -117,12 +117,12 @@ export default function ProjectCard({ project, index, onOpen }) {
                   <span className="h-2.5 w-2.5 rounded-full bg-white/15 transition-colors group-hover:bg-violet/70" />
                   <span className="h-2.5 w-2.5 rounded-full bg-white/15 transition-colors group-hover:bg-cyan/70" />
                   <span className="ml-2 font-mono text-[10px] tracking-[0.16em] text-mute/70">
-                    {project.id === 'zainab-seafoods'
-                      ? 'zainabseafoods.vercel.app'
-                      : project.id === 'mobilex'
-                        ? 'mobilex-pi.vercel.app'
-                        : project.id === 'garbage-collection'
-                          ? 'resume project overview'
+                    {project.id === 'ecotrack'
+                      ? 'github.com/haarishmugal/ecotrack'
+                      : project.id === 'zainab-seafoods'
+                        ? 'zainabseafoods.vercel.app'
+                        : project.id === 'mobilex'
+                          ? 'mobilex-pi.vercel.app'
                           : `project://${project.id}`}
                   </span>
                 </div>
@@ -230,6 +230,7 @@ export default function ProjectCard({ project, index, onOpen }) {
                 icon={ExternalLink}
                 primary
                 accentStyles={theme}
+                unavailableNote={project.linksNote}
               />
             </div>
           </div>

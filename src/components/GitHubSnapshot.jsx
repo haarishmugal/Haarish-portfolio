@@ -6,10 +6,12 @@ import SectionMark from './SectionMark'
 const USER = 'haarishmugal'
 const PROFILE_URL = `https://api.github.com/users/${USER}`
 const REPOS_URL = `${PROFILE_URL}/repos?per_page=100&sort=updated`
-const CACHE_KEY = `github-snapshot-v2-${USER}`
+const CACHE_KEY = `github-snapshot-v3-${USER}`
 const CACHE_TTL = 30 * 60 * 1000
 
 const REPO_SUMMARIES = {
+  ecotrack:
+    'Smart Online Garbage Collection System (MERN + Leaflet + Recharts) with SLA dispatch and proof uploads.',
   'Zainab-seafoods':
     'B2B frozen seafood export platform built with Next.js, TypeScript, and quote inquiry APIs.',
   mobilex:
@@ -19,9 +21,19 @@ const REPO_SUMMARIES = {
 }
 
 const FALLBACK_SNAPSHOT = {
-  publicRepos: 4,
+  publicRepos: 5,
   followers: 0,
   recent: [
+    {
+      name: 'ecotrack',
+      description: REPO_SUMMARIES.ecotrack,
+      html_url: 'https://github.com/haarishmugal/ecotrack',
+      homepage: '',
+      stars: 1,
+      forks: 0,
+      language: 'JavaScript',
+      pushed_at: '2026-12-03T23:50:54Z',
+    },
     {
       name: 'Zainab-seafoods',
       description: REPO_SUMMARIES['Zainab-seafoods'],
@@ -33,6 +45,16 @@ const FALLBACK_SNAPSHOT = {
       pushed_at: '2026-12-03T22:10:57Z',
     },
     {
+      name: 'Haarish-portfolio',
+      description: REPO_SUMMARIES['Haarish-portfolio'],
+      html_url: 'https://github.com/haarishmugal/Haarish-portfolio',
+      homepage: 'https://haarish-portfolio-nine.vercel.app',
+      stars: 1,
+      forks: 0,
+      language: 'JavaScript',
+      pushed_at: '2026-12-03T22:44:07Z',
+    },
+    {
       name: 'mobilex',
       description: REPO_SUMMARIES.mobilex,
       html_url: 'https://github.com/haarishmugal/mobilex',
@@ -41,16 +63,6 @@ const FALLBACK_SNAPSHOT = {
       forks: 0,
       language: 'JavaScript',
       pushed_at: '2026-12-02T21:56:56Z',
-    },
-    {
-      name: 'Haarish-portfolio',
-      description: REPO_SUMMARIES['Haarish-portfolio'],
-      html_url: 'https://github.com/haarishmugal/Haarish-portfolio',
-      homepage: 'https://haarish-portfolio-nine.vercel.app',
-      stars: 1,
-      forks: 0,
-      language: 'JavaScript',
-      pushed_at: '2026-12-02T22:43:57Z',
     },
   ],
 }
@@ -107,7 +119,7 @@ export default function GitHubSnapshot() {
         const recent = repositories
           .filter((repo) => !repo.fork && repo.name.toLowerCase() !== USER.toLowerCase())
           .sort((a, b) => new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at))
-          .slice(0, 3)
+          .slice(0, 4)
           .map(({ name, description, html_url, homepage, stargazers_count, forks_count, language, pushed_at, updated_at }) => ({
             name,
             description: description && description !== 'mobile-accessories-store' ? description : REPO_SUMMARIES[name] || description,
@@ -191,8 +203,8 @@ export default function GitHubSnapshot() {
 
           {snapshot.recent?.length > 0 && (
             <div className="mt-7">
-              <h3 className="font-display text-lg font-semibold text-ink">Recently pushed code repositories</h3>
-              <ul className="mt-3 grid gap-3 md:grid-cols-3">
+              <h3 className="font-display text-lg font-semibold text-ink">Active code repositories</h3>
+              <ul className="mt-3 grid gap-3 md:grid-cols-2">
                 {snapshot.recent.map((repo) => (
                   <li key={repo.name} className="flex flex-col justify-between rounded-2xl border border-white/10 bg-void/30 p-4 transition-colors hover:border-blue/35">
                     <div>
@@ -213,7 +225,7 @@ export default function GitHubSnapshot() {
                           </a>
                         )}
                       </div>
-                      <p className="mt-2 min-h-10 text-xs leading-relaxed text-mute">
+                      <p className="mt-2 text-xs leading-relaxed text-mute">
                         {repo.description || REPO_SUMMARIES[repo.name] || 'Public repository'}
                       </p>
                     </div>

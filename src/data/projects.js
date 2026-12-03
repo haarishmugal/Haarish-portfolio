@@ -1,10 +1,59 @@
 // Project claims and links are verified against the owner's resume and public GitHub repositories.
 export const projects = [
   {
-    id: 'zainab-seafoods',
+    id: 'ecotrack',
     number: '01',
+    category: 'Civic Tech | MERN Stack',
+    scopes: ['Full-Stack / API', 'MERN'],
+    status: 'Public repo',
+    role: 'Full-Stack Developer · iMCA Project',
+    timeline: 'MERN Stack Build',
+    architectureEvidence: 'Client, Express 5 REST API, Mongoose models, and SLA/dispatch flows verified against the public repository.',
+    architectureFlow: [
+      {
+        label: 'Role-Based React + Leaflet UI',
+        detail: 'Citizen, Collector, and Admin dashboards with Leaflet GPS pin-drop maps, Recharts analytics, and before/after proof comparison.',
+      },
+      {
+        label: 'Express 5 REST API & JWT Auth',
+        detail: 'JWT + bcryptjs role guards protect complaint submission, Smart Auto-Assign dispatch, ward schedules, and Multer image uploads.',
+      },
+      {
+        label: 'MongoDB & Mongoose Models',
+        detail: 'User, Complaint, and Schedule schemas persist 24h/48h/72h SLAs, Eco-Points gamification, ratings, and ward depot queues.',
+      },
+    ],
+    accent: 'violet',
+    title: 'EcoTrack',
+    subtitle: 'Smart Online Garbage Collection System with SLA dispatch & Leaflet maps',
+    description:
+      'A full-stack MERN civic-tech platform connecting Citizens, Waste Collectors, and City Administrators with geo-tagged reporting, automated 24h/48h/72h SLA enforcement, load-balanced Smart Auto-Assign dispatch, proof-of-cleanup uploads, and Eco-Points.',
+    problem:
+      'Municipalities need transparent, geo-tagged waste reporting paired with SLA accountability, balanced collector dispatch across wards, and verifiable before-and-after cleanup proof.',
+    architecture:
+      'Built with React 19, Vite, Tailwind CSS v4, Leaflet (react-leaflet), and Recharts on the client, backed by an Express 5 + Node.js REST API, Mongoose 9 / MongoDB persistence, JWT + bcryptjs role authorization, and Multer image upload handling.',
+    engineeringDecisions: [
+      'Implemented automated SLA deadlines (24h/48h/72h by severity) and one-click Smart Auto-Assign that dispatches the available same-ward collector with the fewest active tasks.',
+      'Enforced proof-of-cleanup verification in PATCH /api/complaints/:id/status by requiring a Multer-uploaded after-cleanup photo before marking tickets resolved.',
+      'Added Haversine distance sorting for collector field queues, Recharts ward hotspot analytics, CSV export, and Eco-Points tiers with 1–5 star citizen ratings.',
+    ],
+    highlights: [
+      'Geo-tagged Leaflet report modal with GPS auto-ward detection and 4-step live status tracker',
+      'Collector field map with severity-coded pins, Haversine distance sorting, and cleanup proof uploads',
+      'Admin Recharts analytics, Smart Auto-Assign dispatch, CSV export, and ward schedule CRUD',
+    ],
+    tags: ['MongoDB', 'Express 5', 'React 19', 'Node.js', 'Leaflet', 'Recharts', 'JWT Auth'],
+    github: 'https://github.com/haarishmugal/ecotrack',
+    live: '',
+    image: '',
+    isPlaceholder: false,
+    linksNote: 'Public client/server source and seed scripts are on GitHub; cloud demo deployment is not linked yet.',
+  },
+  {
+    id: 'zainab-seafoods',
+    number: '02',
     category: 'B2B Export | Next.js & TypeScript',
-    filterGroup: 'Full-Stack / API',
+    scopes: ['Full-Stack / API'],
     status: 'Public repo + live demo',
     role: 'Full-Stack Developer · Client Build',
     timeline: 'Deployed on Vercel',
@@ -50,9 +99,9 @@ export const projects = [
   },
   {
     id: 'mobilex',
-    number: '02',
+    number: '03',
     category: 'E-commerce | React & Serverless APIs',
-    filterGroup: 'Full-Stack / API',
+    scopes: ['Full-Stack / API'],
     status: 'Public repo + live demo',
     role: 'Full-Stack Developer · Solo Build',
     timeline: 'Deployed on Vercel',
@@ -95,54 +144,5 @@ export const projects = [
     live: 'https://mobilex-pi.vercel.app',
     image: '',
     isPlaceholder: false,
-  },
-  {
-    id: 'garbage-collection',
-    number: '03',
-    category: 'Civic Tech | MERN Stack',
-    filterGroup: 'MERN',
-    status: 'Resume-described',
-    role: 'Full-Stack Developer · iMCA Project',
-    timeline: 'MERN Stack Build',
-    architectureEvidence: 'High-level flow summarized from the supplied resume; source code is not public.',
-    architectureFlow: [
-      {
-        label: 'Role-based experiences',
-        detail: 'Citizens report issues, collectors handle assigned tasks, and admins manage users and monitor work.',
-      },
-      {
-        label: 'REST API',
-        detail: 'The resume describes a Node.js and Express backend for the application workflows.',
-      },
-      {
-        label: 'Application data',
-        detail: 'MongoDB is listed in the resume as the project database.',
-      },
-    ],
-    accent: 'violet',
-    title: 'Online Garbage Collection System',
-    subtitle: 'Role-based waste reporting and collection management',
-    description:
-      'A full-stack web application for waste collection workflows, connecting citizens, collectors, and administrators through reporting, task assignment, and monitoring.',
-    problem:
-      'Communities need a clear way to report garbage issues, assign collection work, and monitor progress across citizens, field collectors, and administrators.',
-    architecture:
-      'The resume describes a MERN application with a React interface, Node.js and Express REST APIs, MongoDB data storage, and separate Citizen, Collector, and Admin workflows. The source repository is not currently linked from the public GitHub profile.',
-    engineeringDecisions: [
-      'Separated Citizen, Collector, and Admin portals with role-based access so each user group sees only relevant actions.',
-      'Structured Express.js REST endpoints and MongoDB persistence to track collection requests from submission through completion.',
-      'Built an admin overview for user management, task assignment, and collection analytics using React.js and Tailwind CSS.',
-    ],
-    highlights: [
-      'Citizens report garbage issues with location and waste details',
-      'Collectors receive assigned tasks and track collection progress',
-      'Admins manage users, monitor tasks, and review system analytics',
-    ],
-    tags: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'Tailwind CSS', 'REST APIs'],
-    github: '',
-    live: '',
-    image: '',
-    isPlaceholder: false,
-    linksNote: 'Repository and live demo are not publicly linked yet.',
   },
 ]
