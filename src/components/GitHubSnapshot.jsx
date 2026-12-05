@@ -28,7 +28,7 @@ const FALLBACK_SNAPSHOT = {
       name: 'ecotrack',
       description: REPO_SUMMARIES.ecotrack,
       html_url: 'https://github.com/haarishmugal/ecotrack',
-      homepage: '',
+      homepage: 'https://wastecollection.vercel.app',
       stars: 1,
       forks: 0,
       language: 'JavaScript',

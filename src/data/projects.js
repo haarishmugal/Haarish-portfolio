@@ -5,9 +5,9 @@ export const projects = [
     number: '01',
     category: 'Civic Tech | MERN Stack',
     scopes: ['Full-Stack / API', 'MERN'],
-    status: 'Public repo',
+    status: 'Public repo + live demo',
     role: 'Full-Stack Developer · iMCA Project',
-    timeline: 'MERN Stack Build',
+    timeline: 'Deployed on Vercel',
     architectureEvidence: 'Client, Express 5 REST API, Mongoose models, and SLA/dispatch flows verified against the public repository.',
     architectureFlow: [
       {
@@ -44,10 +44,9 @@ export const projects = [
     ],
     tags: ['MongoDB', 'Express 5', 'React 19', 'Node.js', 'Leaflet', 'Recharts', 'JWT Auth'],
     github: 'https://github.com/haarishmugal/ecotrack',
-    live: '',
+    live: 'https://wastecollection.vercel.app',
     image: '',
     isPlaceholder: false,
-    linksNote: 'Public client/server source and seed scripts are on GitHub; cloud demo deployment is not linked yet.',
   },
   {
     id: 'zainab-seafoods',
